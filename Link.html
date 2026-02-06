@@ -1,0 +1,146 @@
+
+Nii Odoi TETTEH <tetteh_n@soshgic.edu.gh>
+9:19 PM (0 minutes ago)
+to me
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Wild Proposal Appears!</title>
+<style>
+body {
+background-color: #e0f4ff; /* Soft Shinx Blue */
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100vh;
+margin: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-align: center;
+overflow: hidden;
+}
+
+.container {
+background: white;
+padding: 40px;
+border-radius: 30px;
+box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+border: 6px solid #f9d71c; /* Shinx Yellow */
+max-width: 450px;
+width: 90%;
+transition: all 0.3s ease;
+}
+
+h1 { color: #1e3a5f; margin-bottom: 10px; }
+p { color: #444; font-size: 1.2rem; }
+
+.pokemon-img {
+width: 200px;
+height: auto;
+margin-bottom: 20px;
+}
+
+.buttons {
+margin-top: 30px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 15px;
+}
+
+button {
+font-weight: bold;
+border-radius: 15px;
+cursor: pointer;
+border: none;
+transition: transform 0.2s, all 0.2s ease-in-out;
+}
+
+#yesBtn {
+background-color: #4CAF50;
+color: white;
+padding: 15px 40px;
+font-size: 20px;
+z-index: 10;
+}
+
+#noBtn {
+background-color: #f44336;
+color: white;
+padding: 10px 25px;
+font-size: 16px;
+}
+
+#yesBtn:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+<img id="shinx" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/403.png" alt="Shinx" class="pokemon-img">
+<h1 id="heading">Will you be my Valentine?</h1>
+<p id="subtext">Shinx is hoping you'll say yes! ⚡</p>
+
+<div class="buttons">
+<button id="yesBtn" onclick="celebrate()">Yes</button>
+<button id="noBtn" onclick="handleNo()">No</button>
+</div>
+</div>
+
+<script>
+let noCount = 0;
+const noTexts = [
+"Are you sure?",
+"Really sure??",
+"Think again!",
+"Last chance!",
+"Surely not?",
+"You're breaking my heart ;(",
+"I'm gonna cry...",
+"Pleaseeeee?",
+"Just say yes already!",
+"Okay, now you're just being mean."
+];
+
+function handleNo() {
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+// 1. Change the text of the "No" button
+noBtn.innerHTML = noTexts[Math.min(noCount, noTexts.length - 1)];
+
+// 2. Make the "Yes" button bigger
+const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+yesBtn.style.fontSize = (currentSize * 1.4) + 'px';
+yesBtn.style.padding = (currentSize * 0.8) + 'px ' + (currentSize * 2) + 'px';
+
+// 3. Increment counter
+noCount++;
+
+// 4. Optional: change Shinx image to a sadder one if available,
+// or just shake the card
+document.getElementById('mainCard').style.transform = "translateX(5px)";
+setTimeout(() => {
+document.getElementById('mainCard').style.transform = "translateX(-5px)";
+}, 50);
+setTimeout(() => {
+document.getElementById('mainCard').style.transform = "translateX(0)";
+}, 100);
+}
+
+function celebrate() {
+const card = document.getElementById('mainCard');
+card.innerHTML = `
+<h1 style="font-size: 3rem;">YAYYY!!! ⚡💖</h1>
+<p>It's super effective!</p>
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/403.png" style="width: 250px; filter: drop-shadow(0 0 10px gold);">
+<p>I can't wait for Valentine's Day!</p>
+`;
+document.body.style.backgroundColor = "#fff4bd"; // Change background to celebratory yellow
+}
+</script>
+</body>
+</html>
